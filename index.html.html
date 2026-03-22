@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Basavaraj Car Rentals</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(to right, #eef2f3, #ffffff);
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        nav {
+            background: #ffffff;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #333;
+            margin: 15px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        section {
+            padding: 25px;
+        }
+
+        .card, .price, .calculator, .driver {
+            background: #ffffff;
+            padding: 20px;
+            margin: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .price {
+            border-left: 5px solid #2a5298;
+            font-weight: bold;
+        }
+
+        input, select {
+            padding: 10px;
+            margin: 8px 0;
+            width: 100%;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #2a5298;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 10px 5px;
+            padding: 12px 18px;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .call-btn { background: #007bff; }
+        .whatsapp-btn { background: #25d366; }
+
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+
+    <script>
+        function calculatePrice() {
+            let distance = document.getElementById("distance").value;
+            let type = document.getElementById("type").value;
+
+            if(distance === "") {
+                alert("Please enter distance");
+                return;
+            }
+
+            let rate = (type === "ac") ? 14 : 13;
+            let total = distance * rate;
+
+            document.getElementById("result").innerHTML =
+                "Total Price: ₹" + total;
+        }
+    </script>
+</head>
+
+<body>
+
+<header>
+    <h1><i class="fas fa-car"></i> Basavaraj Car Rentals</h1>
+    <p>Local & Outstation Trips Available</p>
+    <p>Trusted Driver • Safe Travel • Professional Service</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#services">Services</a>
+    <a href="#driver">Driver</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="services">
+    <h2>Our Services</h2>
+
+    <div class="card">
+        <h3>Trip & Tour Service</h3>
+        <p>Safe and comfortable journeys with experienced driver.</p>
+    </div>
+
+    <div class="card">
+        <h3>Available Car</h3>
+        <p>Ertiga VXI (7 Seater)</p>
+    </div>
+
+    <div class="price">
+        Price Per KM:<br>
+        AC: ₹14 / km<br>
+        Non-AC: ₹13 / km
+    </div>
+
+    <div class="calculator">
+        <h3>Price Calculator</h3>
+
+        <input type="number" id="distance" placeholder="Enter KM">
+
+        <select id="type">
+            <option value="ac">AC</option>
+            <option value="nonac">Non-AC</option>
+        </select>
+
+        <button onclick="calculatePrice()">Calculate</button>
+
+        <div class="result" id="result"></div>
+    </div>
+</section>
+
+<section id="driver">
+    <h2>Driver Details</h2>
+
+    <div class="driver">
+        <p>✔ 20+ Years Driving Experience</p>
+        <p>✔ Valid Driving License</p>
+        <p>✔ Highway Badge Certified</p>
+        <p>✔ Safe & Comfortable Driving</p>
+        <p>✔ Friendly Service</p>
+        <p>✔ Clean Vehicle</p>
+        <p>✔ Languages:Kannada,Hindi,Marathi</p>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <p>📞 7892348818 / 9535416364</p>
+
+    <a class="btn call-btn" href="tel:7892348818">Call</a>
+    <a class="btn whatsapp-btn" href="https://wa.me/917892348818">WhatsApp</a>
+</section>
+
+<footer>
+    <p>© 2026 Basavaraj Car Rentals</p>
+</footer>
+
+</body>
+</html>
